@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IRON GLOVES | Club de Boxeo en Pontevedra</title>
+  <meta name="description" content="Iron Gloves: club de boxeo en Pontevedra especializado en boxeo en grupo, preparación para competir y boxeo fitness." />
+  
+  <!-- Google Fonts: Playfair Display, DM Sans & Manrope -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#161315',
+            charcoal: '#211C1F',
+            burgundy: '#581828',
+            desire: '#8E2438',
+            desireLight: '#A83248',
+            champagne: '#C5A059',
+            champagneLight: '#DEC082',
+            ivory: '#F7F3EE',
+            ivoryAlt: '#EFE9E1',
+            muted: '#6E666A',
+            lightMuted: '#B8B0B3'
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"DM Sans"', '"Manrope"', 'sans-serif'],
+            manrope: ['"Manrope"', '"DM Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: #161315;
+      color: #F7F3EE;
+      font-family: 'DM Sans', 'Manrope', sans-serif;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+    }
+    .page-view {
+      animation: fadeSlideUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .card-exquisite {
+      transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .card-exquisite:hover {
+      transform: translateY(-4px);
+      border-color: rgba(197, 160, 89, 0.55);
+      box-shadow: 0 20px 40px -15px rgba(88, 24, 40, 0.25);
+    }
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #161315;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #581828;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #8E2438;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-desire selection:text-ivory">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-50 bg-obsidian/95 backdrop-blur-md border-b border-champagne/20 transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Brand Logo -->
+        <a href="#inicio" onclick="navigateTo('inicio'); return false;" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-sm bg-gradient-to-br from-desire to-burgundy border border-champagne/50 flex items-center justify-center shadow-lg group-hover:border-champagne transition-colors">
+            <span class="font-serif font-bold text-champagne text-lg tracking-wider">IG</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-serif font-bold text-xl sm:text-2xl tracking-[0.14em] text-ivory leading-none">IRON GLOVES</span>
+            <span class="text-[10px] font-manrope uppercase tracking-[0.28em] text-champagne mt-1" data-i18n="brand.tagline">Club de Boxeo</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden lg:flex items-center space-x-8">
+          <a href="#inicio" onclick="navigateTo('inicio'); return false;" id="nav-inicio" class="nav-link text-sm font-manrope uppercase tracking-[0.12em] py-2 border-b-2 transition-colors">
+            <span data-i18n="nav.home">Inicio</span>
+          </a>
+          <a href="#quienes-somos" onclick="navigateTo('quienes-somos'); return false;" id="nav-quienes-somos" class="nav-link text-sm font-manrope uppercase tracking-[0.12em] py-2 border-b-2 transition-colors">
+            <span data-i18n="nav.about">¿Quiénes somos?</span>
+          </a>
+          
+          <!-- Services Dropdown -->
+          <div class="relative group">
+            <button onclick="navigateTo('servicios')" id="nav-servicios" class="nav-link flex items-center gap-1.5 text-sm font-manrope uppercase tracking-[0.12em] py-2 border-b-2 transition-colors focus:outline-none">
+              <span data-i18n="nav.services">Servicios</span>
+              <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-champagne transition-transform duration-200 group-hover:rotate-180"></i>
+            </button>
+            <div class="absolute left-0 mt-1 w-72 bg-charcoal border border-champagne/25 rounded-sm shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2 z-50">
+              <a href="#servicios" onclick="navigateTo('servicios', 'grupos'); return false;" class="block px-5 py-3 text-xs font-manrope uppercase tracking-wider text-ivory/90 hover:bg-burgundy/50 hover:text-champagne transition-colors border-b border-white/5">
+                <span data-i18n="services.group.title">Boxeo en grupo</span>
+              </a>
+              <a href="#servicios" onclick="navigateTo('servicios', 'competicion'); return false;" class="block px-5 py-3 text-xs font-manrope uppercase tracking-wider text-ivory/90 hover:bg-burgundy/50 hover:text-champagne transition-colors border-b border-white/5">
+                <span data-i18n="services.comp.title">Preparación para competir</span>
+              </a>
+              <a href="#servicios" onclick="navigateTo('servicios', 'funcional'); return false;" class="block px-5 py-3 text-xs font-manrope uppercase tracking-wider text-ivory/90 hover:bg-burgundy/50 hover:text-champagne transition-colors">
+                <span data-i18n="services.fun.title">Boxeo fitness</span>
+              </a>
+            </div>
+          </div>
+
+          <a href="#contacto" onclick="navigateTo('contacto'); return false;" id="nav-contacto" class="nav-link text-sm font-manrope uppercase tracking-[0.12em] py-2 border-b-2 transition-colors">
+            <span data-i18n="nav.contact">Contacto</span>
+          </a>
+        </nav>
+
+        <!-- Right Controls: Language Switcher + CTA + Mobile Menu Button -->
+        <div class="flex items-center gap-3 sm:gap-4">
+          <div class="flex items-center bg-charcoal border border-champagne/30 rounded-sm p-0.5 text-xs font-manrope font-semibold">
+            <button onclick="setLanguage('es')" id="lang-es" class="px-2 py-1 rounded-sm transition-colors">ES</button>
+            <button onclick="setLanguage('gl')" id="lang-gl" class="px-2 py-1 rounded-sm transition-colors">GL</button>
+            <button onclick="setLanguage('en')" id="lang-en" class="px-2 py-1 rounded-sm transition-colors">EN</button>
+          </div>
+
+          <button onclick="navigateTo('contacto')" class="hidden sm:inline-flex items-center gap-2 bg-desire hover:bg-desireLight text-ivory text-xs font-manrope font-semibold uppercase tracking-[0.14em] px-4 py-2.5 rounded-sm border border-champagne/30 transition-all shadow-md">
+            <span data-i18n="nav.cta">Quiero empezar</span>
+          </button>
+
+          <button onclick="toggleMobileMenu()" id="mobile-menu-btn" aria-label="Menu" class="lg:hidden p-2 rounded-sm text-ivory hover:text-champagne hover:bg-charcoal border border-champagne/20 transition-colors">
+            <i data-lucide="menu" id="menu-icon-open" class="w-6 h-6"></i>
+            <i data-lucide="x" id="menu-icon-close" class="w-6 h-6 hidden"></i>
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Mobile & Tablet Navigation Drawer -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-charcoal border-t border-champagne/20 px-4 pt-3 pb-6 space-y-2 shadow-2xl">
+      <a href="#inicio" onclick="navigateTo('inicio'); toggleMobileMenu(); return false;" id="mob-nav-inicio" class="block px-4 py-3 rounded-sm text-sm font-manrope uppercase tracking-[0.12em] text-ivory hover:bg-burgundy/40">
+        <span data-i18n="nav.home">Inicio</span>
+      </a>
+      <a href="#quienes-somos" onclick="navigateTo('quienes-somos'); toggleMobileMenu(); return false;" id="mob-nav-quienes-somos" class="block px-4 py-3 rounded-sm text-sm font-manrope uppercase tracking-[0.12em] text-ivory hover:bg-burgundy/40">
+        <span data-i18n="nav.about">¿Quiénes somos?</span>
+      </a>
+      
+      <div class="border-y border-white/10 py-2 my-1">
+        <a href="#servicios" onclick="navigateTo('servicios'); toggleMobileMenu(); return false;" id="mob-nav-servicios" class="block px-4 py-2.5 rounded-sm text-sm font-manrope uppercase tracking-[0.12em] text-champagne font-semibold">
+          <span data-i18n="nav.services">Servicios</span>
+        </a>
+        <div class="pl-6 space-y-1 mt-1">
+          <a href="#servicios" onclick="navigateTo('servicios', 'grupos'); toggleMobileMenu(); return false;" class="block px-4 py-2 text-xs font-manrope uppercase tracking-wider text-lightMuted hover:text-ivory">
+            • <span data-i18n="services.group.title">Boxeo en grupo</span>
+          </a>
+          <a href="#servicios" onclick="navigateTo('servicios', 'competicion'); toggleMobileMenu(); return false;" class="block px-4 py-2 text-xs font-manrope uppercase tracking-wider text-lightMuted hover:text-ivory">
+            • <span data-i18n="services.comp.title">Preparación para competir</span>
+          </a>
+          <a href="#servicios" onclick="navigateTo('servicios', 'funcional'); toggleMobileMenu(); return false;" class="block px-4 py-2 text-xs font-manrope uppercase tracking-wider text-lightMuted hover:text-ivory">
+            • <span data-i18n="services.fun.title">Boxeo fitness</span>
+          </a>
+        </div>
+      </div>
+
+      <a href="#contacto" onclick="navigateTo('contacto'); toggleMobileMenu(); return false;" id="mob-nav-contacto" class="block px-4 py-3 rounded-sm text-sm font-manrope uppercase tracking-[0.12em] text-ivory hover:bg-burgundy/40">
+        <span data-i18n="nav.contact">Contacto</span>
+      </a>
+
+      <div class="pt-3 px-4">
+        <button onclick="navigateTo('contacto'); toggleMobileMenu();" class="w-full bg-desire hover:bg-desireLight text-ivory text-xs font-manrope font-semibold uppercase tracking-[0.15em] py-3.5 rounded-sm border border-champagne/40 text-center">
+          <span data-i18n="nav.cta">Quiero empezar</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN DYNAMIC VIEW CONTAINER -->
+  <main id="app-content" class="flex-grow"></main>
+
+  <!-- FOOTER -->
+  <footer class="bg-obsidian border-t border-champagne/20 text-ivory">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-sm bg-gradient-to-br from-desire to-burgundy border border-champagne/50 flex items-center justify-center">
+              <span class="font-serif font-bold text-champagne text-base">IG</span>
+            </div>
+            <span class="font-serif font-bold text-xl tracking-[0.14em] text-ivory">IRON GLOVES</span>
+          </div>
+          <p class="text-sm text-lightMuted leading-relaxed" data-i18n="footer.desc">
+            Un club donde aprender boxeo, mejorar tu condición física y superarte a través del deporte.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-champagne text-base tracking-wider uppercase mb-4" data-i18n="footer.navTitle">Navegación</h4>
+          <ul class="space-y-2.5 text-sm text-lightMuted">
+            <li><a href="#inicio" onclick="navigateTo('inicio'); return false;" class="hover:text-champagne transition-colors" data-i18n="nav.home">Inicio</a></li>
+            <li><a href="#quienes-somos" onclick="navigateTo('quienes-somos'); return false;" class="hover:text-champagne transition-colors" data-i18n="nav.about">¿Quiénes somos?</a></li>
+            <li><a href="#servicios" onclick="navigateTo('servicios'); return false;" class="hover:text-champagne transition-colors" data-i18n="nav.services">Servicios</a></li>
+            <li><a href="#contacto" onclick="navigateTo('contacto'); return false;" class="hover:text-champagne transition-colors" data-i18n="nav.contact">Contacto</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-champagne text-base tracking-wider uppercase mb-4" data-i18n="footer.programsTitle">Entrenamientos</h4>
+          <ul class="space-y-2.5 text-sm text-lightMuted">
+            <li><a href="#servicios" onclick="navigateTo('servicios', 'grupos'); return false;" class="hover:text-champagne transition-colors" data-i18n="services.group.title">Boxeo en grupo</a></li>
+            <li><a href="#servicios" onclick="navigateTo('servicios', 'competicion'); return false;" class="hover:text-champagne transition-colors" data-i18n="services.comp.title">Preparación para competir</a></li>
+            <li><a href="#servicios" onclick="navigateTo('servicios', 'funcional'); return false;" class="hover:text-champagne transition-colors" data-i18n="services.fun.title">Boxeo fitness</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-serif text-champagne text-base tracking-wider uppercase mb-4" data-i18n="footer.contactTitle">Contacto Directo</h4>
+          <ul class="space-y-3 text-sm text-lightMuted">
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="map-pin" class="w-4 h-4 text-champagne shrink-0 mt-0.5"></i>
+              <span data-i18n="footer.address">Pontevedra, Galicia (pendiente de concretar)</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="phone" class="w-4 h-4 text-champagne shrink-0"></i>
+              <a href="tel:+34642837660" class="hover:text-champagne transition-colors">642 83 76 60</a>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <i data-lucide="mail" class="w-4 h-4 text-champagne shrink-0"></i>
+              <a href="mailto:ironglovesgym@gmail.com" class="hover:text-champagne transition-colors">ironglovesgym@gmail.com</a>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <i data-lucide="clock" class="w-4 h-4 text-champagne shrink-0 mt-0.5"></i>
+              <span data-i18n="footer.hours">Atención mediante contacto previo</span>
+            </li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="border-t border-white/10 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-lightMuted">
+        <p>© <span id="year"></span> IRON GLOVES. <span data-i18n="footer.rights">Todos los derechos reservados.</span></p>
+        <p class="font-serif italic text-champagne/80">"Técnica, disciplina y respeto."</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Tries lowercase and uppercase extensions inside local /img folder
+    function tryLocalExtensions(imgEl, baseName) {
+      const step = parseInt(imgEl.getAttribute('data-step') || '0', 10);
+      if (step === 0) {
+        imgEl.setAttribute('data-step', '1');
+        imgEl.src = `img/${baseName}.JPG`;
+      } else if (step === 1) {
+        imgEl.setAttribute('data-step', '2');
+        imgEl.src = `img/${baseName}.jpeg`;
+      } else if (step === 2) {
+        imgEl.setAttribute('data-step', '3');
+        imgEl.src = `img/${baseName}.JPEG`;
+      } else if (step === 3) {
+        imgEl.setAttribute('data-step', '4');
+        imgEl.src = `img/${baseName}.png`;
+      } else {
+        imgEl.onerror = null;
+      }
+    }
+
+    const IMAGE_CONFIG = {
+      hero: { primary: "img/portada.jpg", base: "portada" },
+      philosophy: { primary: "img/filosofia.jpg", base: "filosofia" },
+      aboutMain: { primary: "img/nosotros.jpg", base: "nosotros" },
+      coach1: { primary: "img/juan.jpg", base: "juan" },
+      coach2: { primary: "img/ariadna.jpg", base: "ariadna" },
+      serviceGroup: { primary: "img/grupo.jpg", base: "grupo" },
+      serviceComp: { primary: "img/competicion.jpg", base: "competicion" },
+      serviceFun: { primary: "img/fitness.jpg", base: "fitness" }
+    };
+
+    function renderImg(key, altText, extraClasses = "") {
+      const cfg = IMAGE_CONFIG[key];
+      return `<img src="${cfg.primary}" alt="${altText}" class="${extraClasses}" onerror="tryLocalExtensions(this, '${cfg.base}')" />`;
+    }
+
+    const translations = {
+      es: {
+        brand: { tagline: "Club de Boxeo" },
+        nav: {
+          home: "Inicio",
+          about: "¿Quiénes somos?",
+          services: "Servicios",
+          contact: "Contacto",
+          cta: "Quiero empezar"
+        },
+        home: {
+          heroBadge: "CLUB DE BOXEO",
+          heroTitle: "Mucho más que boxeo. Una forma de superarte.",
+          heroSubtitle: "El boxeo exige esfuerzo, constancia y compromiso. En Iron Gloves trabajamos cada entrenamiento para mejorar la técnica, desarrollar la condición física y construir una mentalidad fuerte. Tanto si buscas iniciarte como si quieres llevar tu nivel más lejos, este es tu sitio.",
+          heroBtnPrimary: "Ver nuestros servicios",
+          heroBtnSecondary: "Conoce nuestro club",
+          pillar1Value: "100%",
+          pillar1Label: "Atención personalizada",
+          pillar2Value: "TODOS",
+          pillar2Label: "Los niveles son bienvenidos",
+          pillar3Value: "3",
+          pillar3Label: "Pilares: técnica, disciplina y respeto",
+          pillar4Value: "1",
+          pillar4Label: "Objetivo: seguir mejorando",
+          introTag: "NUESTRA FILOSOFÍA",
+          introTitle: "El boxeo se aprende. La superación se demuestra.",
+          introP1: "Para nosotros, el boxeo va mucho más allá de lanzar golpes. Es técnica, disciplina, respeto y constancia. Cada entrenamiento es una oportunidad para aprender algo nuevo y dar un paso adelante.",
+          introP2: "Tanto si quieres iniciarte en el boxeo, mejorar tu condición física o prepararte para competir, aquí encontrarás un espacio para trabajar, aprender y superarte. Lo importante no es de dónde empiezas, sino las ganas que tienes de mejorar.",
+          introLink: "Conoce nuestra historia",
+          previewTag: "NUESTROS ENTRENAMIENTOS",
+          previewTitle: "Encuentra tu forma de entrenar.",
+          previewSub: "Tanto si empiezas desde cero como si ya tienes experiencia, tenemos una modalidad para ayudarte a mejorar y alcanzar tus objetivos.",
+          viewMore: "Ver detalles",
+          ctaTitle: "¿Te animas a dar el primer paso?",
+          ctaDesc: "Empieza a entrenar con nosotros, descubre el boxeo y comprueba todo lo que puedes conseguir con constancia y trabajo.",
+          ctaBtn: "Quiero empezar"
+        },
+        about: {
+          tag: "QUIÉNES SOMOS",
+          title: "Pasión, técnica y compromiso con el boxeo.",
+          subtitle: "Dos deportistas con experiencia en competición y formación en boxeo, unidos por las ganas de transmitir este deporte y ayudar a otros a mejorar.",
+          storyTitle: "Un proyecto nacido de la pasión por el boxeo.",
+          storyP1: "Iron Gloves nace de nuestra pasión por el boxeo y de las ganas de compartir todo lo que este deporte nos ha enseñado. Queremos construir un proyecto donde la técnica, la disciplina y el respeto sean la base de cada entrenamiento.",
+          storyP2: "Nuestra experiencia dentro del ring y nuestra formación como entrenadores nos impulsan a transmitir este deporte desde sus fundamentos, acompañando a cada persona en su aprendizaje y evolución.",
+          val1Title: "Técnica y aprendizaje",
+          val1Desc: "El boxeo requiere tiempo y dedicación. Trabajamos desde los fundamentos para que cada persona aprenda, mejore su técnica y gane seguridad.",
+          val2Title: "Respeto y compañerismo",
+          val2Desc: "El respeto está por encima de todo. Queremos un ambiente donde todos puedan entrenar, ayudarse y crecer juntos, sin egos ni malos comportamientos.",
+          val3Title: "Esfuerzo y superación",
+          val3Desc: "Cada persona tiene sus propios objetivos. Trabajamos para mejorar la condición física, desarrollar nuevas capacidades y superar los retos de cada entrenamiento.",
+          teamTag: "NUESTRO EQUIPO",
+          teamTitle: "Las personas detrás del proyecto.",
+          teamSub: "Dos entrenadores unidos por la pasión por el boxeo y las ganas de transmitir este deporte, ayudando a cada persona a mejorar y alcanzar sus objetivos.",
+          coach1Name: "Juan José Gil Zambrano",
+          coach1Role: "Fundador y entrenador de boxeo",
+          coach1Bio: "Boxeador de competición, doble campeón gallego y representante de Galicia en los Campeonatos de España. Cuenta con formación federativa como Entrenador de Boxeo y busca transmitir su experiencia a través de una enseñanza basada en la técnica, la disciplina y el respeto.",
+          coach2Name: "Ariadna Becerra Bernárdez",
+          coach2Role: "Entrenadora de boxeo y árbitra",
+          coach2Bio: "Campeona gallega y medallista de bronce en los Campeonatos de España. También ha disputado títulos gallegos neoprofesionales y cuenta con formación como entrenadora y árbitra de boxeo. Su objetivo es ayudar a cada persona a desarrollar sus habilidades, ganar confianza y descubrir de lo que es capaz a través del boxeo."
+        },
+        services: {
+          tag: "NUESTROS ENTRENAMIENTOS",
+          title: "Encuentra tu forma de entrenar.",
+          subtitle: "Ofrecemos diferentes modalidades para que puedas aprender boxeo, mejorar tu condición física y trabajar por tus objetivos, independientemente de tu experiencia.",
+          group: {
+            badge: "INICIACIÓN Y PERFECCIONAMIENTO",
+            title: "Boxeo en grupo",
+            shortDesc: "Aprende y mejora en sesiones grupales donde trabajarás la técnica, los desplazamientos, la defensa y los golpes, compartiendo entrenamientos con otros compañeros.",
+            f1: "Grupos reducidos y atención durante los entrenamientos.",
+            f2: "Trabajo de sombra, saco y ejercicios técnicos.",
+            f3: "Aprendizaje progresivo desde el nivel inicial.",
+            f4: "Mejora de la coordinación, los reflejos y la resistencia.",
+            btn: "Quiero entrenar en grupo"
+          },
+          comp: {
+            badge: "BOXEO DE COMPETICIÓN",
+            title: "Preparación para competir",
+            shortDesc: "Entrenamiento orientado a boxeadores que quieren dar un paso más. Trabajamos la técnica, la táctica y la preparación física para afrontar los retos de la competición.",
+            f1: "Planificación y seguimiento de los entrenamientos.",
+            f2: "Trabajo técnico y táctico específico.",
+            f3: "Preparación física adaptada a las exigencias del boxeo.",
+            f4: "Análisis y preparación de los combates.",
+            btn: "Consultar preparación"
+          },
+          fun: {
+            badge: "ACTIVIDAD FÍSICA Y BIENESTAR",
+            title: "Boxeo fitness",
+            shortDesc: "Entrena y ponte en forma a través de ejercicios inspirados en el boxeo. Combina saco, coordinación y trabajo físico para mejorar tu condición física mientras disfrutas de cada sesión.",
+            f1: "Entrenamientos sin contacto ni combate.",
+            f2: "Ejercicios con saco y trabajo de coordinación.",
+            f3: "Mejora de la resistencia, fuerza y agilidad.",
+            f4: "Sesiones dinámicas adaptadas a tu condición física.",
+            btn: "Quiero probarlo"
+          },
+          bannerTitle: "¿No tienes claro por dónde empezar?",
+          bannerDesc: "Cuéntanos qué buscas y te ayudaremos a encontrar el entrenamiento que mejor se adapte a tu nivel y a tus objetivos.",
+          bannerBtn: "Habla con nosotros"
+        },
+        contact: {
+          tag: "CONTACTO",
+          title: "Estamos aquí para ayudarte.",
+          subtitle: "¿Quieres empezar a entrenar, prepararte para competir o simplemente conocer mejor nuestro proyecto? Escríbenos y estaremos encantados de atenderte.",
+          infoTitle: "Ponte en contacto con nosotros",
+          addressLabel: "Ubicación",
+          addressValue: "Pontevedra, Galicia (pendiente de concretar)",
+          phoneLabel: "Teléfono / WhatsApp",
+          emailLabel: "Correo electrónico",
+          hoursLabel: "Atención y horarios",
+          hoursLine1: "Atención mediante contacto previo.",
+          hoursLine2: "Horarios de entrenamiento bajo consulta.",
+          formTitle: "Cuéntanos qué necesitas",
+          nameLabel: "Nombre completo",
+          namePlaceholder: "Ej. Carlos Mendoza",
+          emailInputLabel: "Correo electrónico",
+          emailPlaceholder: "tu@email.com",
+          phoneInputLabel: "Teléfono (opcional)",
+          phonePlaceholder: "+34 600 000 000",
+          serviceLabel: "¿Qué entrenamiento te interesa?",
+          opt1: "Boxeo en grupo",
+          opt2: "Preparación para competir",
+          opt3: "Boxeo fitness",
+          opt4: "Primera sesión gratuita / Información general",
+          messageLabel: "Mensaje",
+          messagePlaceholder: "Cuéntanos un poco sobre ti y qué te gustaría conseguir.",
+          submitBtn: "Enviar mensaje",
+          successTitle: "¡Mensaje enviado!",
+          successText: "Gracias por contactar con Iron Gloves. Hemos recibido tu mensaje y nos pondremos en contacto contigo lo antes posible.",
+          resetBtn: "Enviar otro mensaje"
+        },
+        footer: {
+          desc: "Un club donde aprender boxeo, mejorar tu condición física y superarte a través del deporte.",
+          navTitle: "Navegación",
+          programsTitle: "Entrenamientos",
+          contactTitle: "Contacto Directo",
+          address: "Pontevedra, Galicia (pendiente de concretar)",
+          hours: "Atención mediante contacto previo",
+          rights: "Todos los derechos reservados."
+        }
+      },
+
+      gl: {
+        brand: { tagline: "Club de Boxeo" },
+        nav: {
+          home: "Inicio",
+          about: "Quen somos?",
+          services: "Servizos",
+          contact: "Contacto",
+          cta: "Quero empezar"
+        },
+        home: {
+          heroBadge: "CLUB DE BOXEO",
+          heroTitle: "Moito máis que boxeo. Unha forma de superarte.",
+          heroSubtitle: "O boxeo esixe esforzo, constancia e compromiso. En Iron Gloves traballamos cada adestramento para mellorar a técnica, desenvolver a condición física e construír unha mentalidade forte. Tanto se buscas iniciarte como se queres levar o teu nivel máis lonxe, este é o teu sitio.",
+          heroBtnPrimary: "Ver os nosos servizos",
+          heroBtnSecondary: "Coñece o noso club",
+          pillar1Value: "100%",
+          pillar1Label: "Atención personalizada",
+          pillar2Value: "TODOS",
+          pillar2Label: "Os niveis son benvidos",
+          pillar3Value: "3",
+          pillar3Label: "Piares: técnica, disciplina e respecto",
+          pillar4Value: "1",
+          pillar4Label: "Obxectivo: seguir mellorando",
+          introTag: "A NOSA FILOSOFÍA",
+          introTitle: "O boxeo apréndese. A superación demóstrase.",
+          introP1: "Para nós, o boxeo vai moito máis alá de lanzar golpes. É técnica, disciplina, respecto e constancia. Cada adestramento é unha oportunidade para aprender algo novo e dar un paso adiante.",
+          introP2: "Tanto se queres iniciarte no boxeo, mellorar a túa condición física ou prepararte para competir, aquí atoparás un espazo para traballar, aprender e superarte. O importante non é de onde empezas, senón as ganas que tes de mellorar.",
+          introLink: "Coñece a nosa historia",
+          previewTag: "OS NOSOS ADESTRAMENTOS",
+          previewTitle: "Atopa a túa forma de adestrar.",
+          previewSub: "Tanto se empezas desde cero como se xa tes experiencia, temos unha modalidade para axudarte a mellorar e acadar os teus obxectivos.",
+          viewMore: "Ver detalles",
+          ctaTitle: "Anímaste a dar o primeiro paso?",
+          ctaDesc: "Empeza a adestrar connosco, descubre o boxeo e comproba todo o que podes conseguir con constancia e traballo.",
+          ctaBtn: "Quero empezar"
+        },
+        about: {
+          tag: "QUEN SOMOS",
+          title: "Paixón, técnica e compromiso co boxeo.",
+          subtitle: "Dous deportistas con experiencia en competición e formación en boxeo, unidos polas ganas de transmitir este deporte e axudar a outros a mellorar.",
+          storyTitle: "Un proxecto nado da paixón polo boxeo.",
+          storyP1: "Iron Gloves nace da nosa paixón polo boxeo e das ganas de compartir todo o que este deporte nos ensinou. Queremos construír un proxecto onde a técnica, a disciplina e o respecto sexan a base de cada adestramento.",
+          storyP2: "A nosa experiencia dentro do ring e a nosa formación como adestradores impúlsannos a transmitir este deporte desde os seus fundamentos, acompañando a cada persoa na súa aprendizaxe e evolución.",
+          val1Title: "Técnica e aprendizaxe",
+          val1Desc: "O boxeo require tempo e dedicación. Traballamos desde os fundamentos para que cada persoa aprenda, mellore a súa técnica e gañe seguridade.",
+          val2Title: "Respecto e compañeirismo",
+          val2Desc: "O respecto está por riba de todo. Queremos un ambiente onde todos poidan adestrar, axudarse e medrar xuntos, sen egos nin malos comportamentos.",
+          val3Title: "Esforzo e superación",
+          val3Desc: "Cada persoa ten os seus propios obxectivos. Traballamos para mellorar a condición física, desenvolver novas capacidades e superar os retos de cada adestramento.",
+          teamTag: "O NOSO EQUIPO",
+          teamTitle: "As persoas detrás do proxecto.",
+          teamSub: "Dous adestradores unidos pola paixón polo boxeo e as ganas de transmitir este deporte, axudando a cada persoa a mellorar e acadar os seus obxectivos.",
+          coach1Name: "Juan José Gil Zambrano",
+          coach1Role: "Fundador e adestrador de boxeo",
+          coach1Bio: "Boxeador de competición, dobre campión galego e representante de Galicia nos Campionatos de España. Conta con formación federativa como Adestrador de Boxeo e busca transmitir a súa experiencia a través dunha ensinanza baseada na técnica, a disciplina e o respecto.",
+          coach2Name: "Ariadna Becerra Bernárdez",
+          coach2Role: "Adestradora de boxeo e árbitra",
+          coach2Bio: "Campioa galega e medallista de bronce nos Campionatos de España. Tamén disputou títulos galegos neoprofesionais e conta con formación como adestradora e árbitra de boxeo. O seu obxectivo é axudar a cada persoa a desenvolver as súas habilidades, gañar confianza e descubrir do que é capaz a través do boxeo."
+        },
+        services: {
+          tag: "OS NOSOS ADESTRAMENTOS",
+          title: "Atopa a túa forma de adestrar.",
+          subtitle: "Ofrecemos diferentes modalidades para que poidas aprender boxeo, mellorar a túa condición física e traballar polos teus obxectivos, independentemente da túa experiencia.",
+          group: {
+            badge: "INICIACIÓN E PERFECCIONAMENTO",
+            title: "Boxeo en grupo",
+            shortDesc: "Aprende e mellora en sesións grupais onde traballarás a técnica, os desprazamentos, a defensa e os golpes, compartindo adestramentos con outros compañeiros.",
+            f1: "Grupos reducidos e atención durante os adestramentos.",
+            f2: "Traballo de sombra, saco e exercicios técnicos.",
+            f3: "Aprendizaxe progresiva desde o nivel inicial.",
+            f4: "Mellora da coordinación, os reflexos e a resistencia.",
+            btn: "Quero adestrar en grupo"
+          },
+          comp: {
+            badge: "BOXEO DE COMPETICIÓN",
+            title: "Preparación para competir",
+            shortDesc: "Adestramento orientado a boxeadores que queren dar un paso máis. Traballamos a técnica, a táctica e a preparación física para afrontar os retos da competición.",
+            f1: "Planificación e seguimento dos adestramentos.",
+            f2: "Traballo técnico e táctico específico.",
+            f3: "Preparación física adaptada ás esixencias do boxeo.",
+            f4: "Análise e preparación dos combates.",
+            btn: "Consultar preparación"
+          },
+          fun: {
+            badge: "ACTIVIDADE FÍSICA E BENESTAR",
+            title: "Boxeo fitness",
+            shortDesc: "Adestra e ponte en forma a través de exercicios inspirados no boxeo. Combina saco, coordinación e traballo físico para mellorar a túa condición física mentres gozas de cada sesión.",
+            f1: "Adestramentos sen contacto nin combate.",
+            f2: "Exercicios con saco e traballo de coordinación.",
+            f3: "Mellora da resistencia, forza e axilidade.",
+            f4: "Sesións dinámicas adaptadas á túa condición física.",
+            btn: "Quero probalo"
+          },
+          bannerTitle: "Non tes claro por onde empezar?",
+          bannerDesc: "Cóntanos que buscas e axudarémosche a atopar o adestramento que mellor se adapte ao teu nivel e aos teus obxectivos.",
+          bannerBtn: "Fala connosco"
+        },
+        contact: {
+          tag: "CONTACTO",
+          title: "Estamos aquí para axudarte.",
+          subtitle: "Queres empezar a adestrar, prepararte para competir ou simplemente coñecer mellor o noso proxecto? Escríbenos e estaremos encantados de atenderte.",
+          infoTitle: "Ponte en contacto connosco",
+          addressLabel: "Localización",
+          addressValue: "Pontevedra, Galicia (pendente de concretar)",
+          phoneLabel: "Teléfono / WhatsApp",
+          emailLabel: "Correo electrónico",
+          hoursLabel: "Atención e horarios",
+          hoursLine1: "Atención mediante contacto previo.",
+          hoursLine2: "Horarios de adestramento baixo consulta.",
+          formTitle: "Cóntanos que necesitas",
+          nameLabel: "Nome completo",
+          namePlaceholder: "Ex. Carlos Mendoza",
+          emailInputLabel: "Correo electrónico",
+          emailPlaceholder: "o-teu@email.com",
+          phoneInputLabel: "Teléfono (opcional)",
+          phonePlaceholder: "+34 600 000 000",
+          serviceLabel: "Que adestramento che interesa?",
+          opt1: "Boxeo en grupo",
+          opt2: "Preparación para competir",
+          opt3: "Boxeo fitness",
+          opt4: "Primeira sesión gratuíta / Información xeral",
+          messageLabel: "Mensaxe",
+          messagePlaceholder: "Cóntanos un pouco sobre ti e que che gustaría conseguir.",
+          submitBtn: "Enviar mensaxe",
+          successTitle: "Mensaxe enviada!",
+          successText: "Grazas por contactar con Iron Gloves. Recibimos a túa mensaxe e poñerémonos en contacto contigo o antes posible.",
+          resetBtn: "Enviar outra mensaxe"
+        },
+        footer: {
+          desc: "Un club onde aprender boxeo, mellorar a túa condición física e superarte a través do deporte.",
+          navTitle: "Navegación",
+          programsTitle: "Adestramentos",
+          contactTitle: "Contacto Directo",
+          address: "Pontevedra, Galicia (pendente de concretar)",
+          hours: "Atención mediante contacto previo",
+          rights: "Todos os dereitos reservados."
+        }
+      },
+
+      en: {
+        brand: { tagline: "Boxing Club" },
+        nav: {
+          home: "Home",
+          about: "About Us",
+          services: "Services",
+          contact: "Contact",
+          cta: "Get Started"
+        },
+        home: {
+          heroBadge: "BOXING CLUB",
+          heroTitle: "Much more than boxing. A way to push your limits.",
+          heroSubtitle: "Boxing demands effort, consistency, and commitment. At Iron Gloves, every training session is designed to sharpen technique, build physical conditioning, and forge a strong mindset. Whether you are just starting out or looking to take your level further, this is your place.",
+          heroBtnPrimary: "Explore our services",
+          heroBtnSecondary: "Discover our club",
+          pillar1Value: "100%",
+          pillar1Label: "Personalized attention",
+          pillar2Value: "ALL",
+          pillar2Label: "Levels are welcome",
+          pillar3Value: "3",
+          pillar3Label: "Pillars: technique, discipline & respect",
+          pillar4Value: "1",
+          pillar4Label: "Goal: keep improving",
+          introTag: "OUR PHILOSOPHY",
+          introTitle: "Boxing is learned. Self-improvement is proven.",
+          introP1: "For us, boxing goes far beyond throwing punches. It is technique, discipline, respect, and consistency. Every session is an opportunity to learn something new and take a step forward.",
+          introP2: "Whether you want to get started in boxing, improve your fitness, or prepare to compete, here you will find a space to work, learn, and challenge yourself. What matters is not where you start, but your drive to improve.",
+          introLink: "Discover our story",
+          previewTag: "OUR TRAINING PROGRAMS",
+          previewTitle: "Find your way to train.",
+          previewSub: "Whether you are starting from scratch or already have experience, we have a program to help you improve and reach your goals.",
+          viewMore: "View details",
+          ctaTitle: "Ready to take the first step?",
+          ctaDesc: "Start training with us, discover boxing, and see everything you can achieve through consistency and hard work.",
+          ctaBtn: "I want to start"
+        },
+        about: {
+          tag: "ABOUT US",
+          title: "Passion, technique, and commitment to boxing.",
+          subtitle: "Two athletes with competitive ring experience and coaching credentials, united by the drive to share this sport and help others improve.",
+          storyTitle: "A project born from a passion for boxing.",
+          storyP1: "Iron Gloves was born from our passion for boxing and our desire to share everything this sport has taught us. We want to build a club where technique, discipline, and respect form the foundation of every session.",
+          storyP2: "Our experience inside the ring and our background as certified coaches drive us to teach this sport from its core fundamentals, guiding every person through their learning and growth.",
+          val1Title: "Technique & Learning",
+          val1Desc: "Boxing requires time and dedication. We build from the fundamentals so everyone learns properly, refines their technique, and gains confidence.",
+          val2Title: "Respect & Camaraderie",
+          val2Desc: "Respect comes above all else. We foster an environment where everyone can train, support one another, and grow together without egos.",
+          val3Title: "Effort & Self-Improvement",
+          val3Desc: "Everyone has their own goals. We work to improve physical conditioning, develop new skills, and overcome the challenges of every workout.",
+          teamTag: "OUR TEAM",
+          teamTitle: "The people behind the project.",
+          teamSub: "Two coaches united by a passion for boxing and the drive to share this sport, helping each person improve and achieve their goals.",
+          coach1Name: "Juan José Gil Zambrano",
+          coach1Role: "Founder & Boxing Coach",
+          coach1Bio: "Competitive boxer, two-time Galician Champion, and representative of Galicia at the Spanish National Championships. Certified Boxing Coach dedicated to passing on his ring experience through teaching grounded in technique, discipline, and respect.",
+          coach2Name: "Ariadna Becerra Bernárdez",
+          coach2Role: "Boxing Coach & Referee",
+          coach2Bio: "Galician Champion and bronze medalist at the Spanish National Championships. She has also competed for Galician neo-professional titles and holds official credentials as both a boxing coach and referee. Her goal is to help every student build skills, gain confidence, and discover what they are capable of through boxing."
+        },
+        services: {
+          tag: "OUR TRAINING PROGRAMS",
+          title: "Find your way to train.",
+          subtitle: "We offer different training modalities so you can learn boxing, improve your fitness, and work toward your goals regardless of your experience.",
+          group: {
+            badge: "BEGINNERS & PROGRESSION",
+            title: "Group Boxing",
+            shortDesc: "Learn and improve in structured group sessions focused on technique, footwork, defense, and punching combinations alongside fellow teammates.",
+            f1: "Small groups with close coaching attention during sessions.",
+            f2: "Shadowboxing, heavy bag work, and technical drills.",
+            f3: "Progressive learning starting from beginner level.",
+            f4: "Improved coordination, reflexes, and stamina.",
+            btn: "Join group training"
+          },
+          comp: {
+            badge: "COMPETITIVE BOXING",
+            title: "Competition Prep",
+            shortDesc: "Training designed for boxers looking to take the next step. We focus on technical mastery, ring tactics, and physical conditioning to meet the demands of competition.",
+            f1: "Structured training planning and ongoing tracking.",
+            f2: "Specific technical and tactical ring work.",
+            f3: "Strength and conditioning tailored to boxing demands.",
+            f4: "Bout analysis and fight preparation.",
+            btn: "Inquire about competition"
+          },
+          fun: {
+            badge: "FITNESS & WELLNESS",
+            title: "Boxing Fitness",
+            shortDesc: "Train and get in shape through boxing-inspired workouts. Combine heavy bag drills, coordination, and conditioning to boost your fitness while enjoying every session.",
+            f1: "Non-contact training with no sparring.",
+            f2: "Heavy bag workouts and coordination exercises.",
+            f3: "Improved endurance, strength, and agility.",
+            f4: "Dynamic sessions adapted to your fitness level.",
+            btn: "Try a session"
+          },
+          bannerTitle: "Not sure where to start?",
+          bannerDesc: "Tell us what you are looking for and we will help you find the training program that best fits your level and goals.",
+          bannerBtn: "Talk to us"
+        },
+        contact: {
+          tag: "CONTACT",
+          title: "We are here to help you.",
+          subtitle: "Want to start training, prepare to compete, or simply learn more about our project? Write to us and we will be glad to assist you.",
+          infoTitle: "Get in touch with us",
+          addressLabel: "Location",
+          addressValue: "Pontevedra, Galicia (exact venue to be confirmed)",
+          phoneLabel: "Phone / WhatsApp",
+          emailLabel: "Email",
+          hoursLabel: "Hours & Appointments",
+          hoursLine1: "Attention by prior appointment.",
+          hoursLine2: "Training schedules available upon inquiry.",
+          formTitle: "Tell us what you need",
+          nameLabel: "Full name",
+          namePlaceholder: "e.g. Carlos Mendoza",
+          emailInputLabel: "Email address",
+          emailPlaceholder: "you@email.com",
+          phoneInputLabel: "Phone (optional)",
+          phonePlaceholder: "+34 600 000 000",
+          serviceLabel: "Which training are you interested in?",
+          opt1: "Group Boxing",
+          opt2: "Competition Prep",
+          opt3: "Boxing Fitness",
+          opt4: "Free First Session / General Information",
+          messageLabel: "Message",
+          messagePlaceholder: "Tell us a little about yourself and what you would like to achieve.",
+          submitBtn: "Send message",
+          successTitle: "Message sent!",
+          successText: "Thank you for contacting Iron Gloves. We have received your message and will get back to you as soon as possible.",
+          resetBtn: "Send another message"
+        },
+        footer: {
+          desc: "A club where you can learn boxing, improve your physical fitness, and push yourself through sport.",
+          navTitle: "Navigation",
+          programsTitle: "Programs",
+          contactTitle: "Direct Contact",
+          address: "Pontevedra, Galicia (to be confirmed)",
+          hours: "Attention by prior appointment",
+          rights: "All rights reserved."
+        }
+      }
+    };
+
+    let currentLang = 'es';
+    let currentPage = 'inicio';
+    let targetSection = null;
+    let preselectedService = null;
+
+    function t(path) {
+      const keys = path.split('.');
+      let result = translations[currentLang];
+      for (const key of keys) {
+        if (result && result[key] !== undefined) {
+          result = result[key];
+        } else {
+          return path;
+        }
+      }
+      return result;
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang;
+      
+      ['es', 'gl', 'en'].forEach(code => {
+        const btn = document.getElementById(`lang-${code}`);
+        if (code === lang) {
+          btn.classList.add('bg-champagne', 'text-obsidian');
+          btn.classList.remove('text-ivory/80', 'hover:text-champagne');
+        } else {
+          btn.classList.remove('bg-champagne', 'text-obsidian');
+          btn.classList.add('text-ivory/80', 'hover:text-champagne');
+        }
+      });
+
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        el.textContent = t(key);
+      });
+
+      renderPage();
+    }
+
+    function navigateTo(page, section = null, servicePreselect = null) {
+      currentPage = page;
+      targetSection = section;
+      if (servicePreselect) {
+        preselectedService = servicePreselect;
+      }
+
+      if (section) {
+        window.history.replaceState(null, '', `#${page}-${section}`);
+      } else {
+        window.history.replaceState(null, '', `#${page}`);
+      }
+
+      updateActiveNav();
+      renderPage();
+
+      if (section) {
+        setTimeout(() => {
+          const el = document.getElementById(`sec-${section}`);
+          if (el) {
+            el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        }, 80);
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function updateActiveNav() {
+      const pages = ['inicio', 'quienes-somos', 'servicios', 'contacto'];
+      pages.forEach(p => {
+        const desktopEl = document.getElementById(`nav-${p}`);
+        const mobileEl = document.getElementById(`mob-nav-${p}`);
+        if (desktopEl) {
+          if (p === currentPage) {
+            desktopEl.classList.add('border-champagne', 'text-champagne');
+            desktopEl.classList.remove('border-transparent', 'text-ivory/85', 'hover:text-champagne');
+          } else {
+            desktopEl.classList.remove('border-champagne', 'text-champagne');
+            desktopEl.classList.add('border-transparent', 'text-ivory/85', 'hover:text-champagne');
+          }
+        }
+        if (mobileEl) {
+          if (p === currentPage) {
+            mobileEl.classList.add('bg-burgundy/50', 'text-champagne', 'font-semibold');
+          } else {
+            mobileEl.classList.remove('bg-burgundy/50', 'text-champagne', 'font-semibold');
+          }
+        }
+      });
+    }
+
+    function toggleMobileMenu() {
+      const menu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-icon-open');
+      const closeIcon = document.getElementById('menu-icon-close');
+      menu.classList.toggle('hidden');
+      openIcon.classList.toggle('hidden');
+      closeIcon.classList.toggle('hidden');
+    }
+
+    function getHomeHTML() {
+      return `
+        <div class="page-view">
+          <!-- HERO SECTION -->
+          <section class="relative min-h-[85vh] flex items-center bg-obsidian overflow-hidden">
+            <div class="absolute inset-0 z-0">
+              ${renderImg('hero', 'Iron Gloves Boxing', 'w-full h-full object-cover object-center opacity-50 scale-105')}
+              <div class="absolute inset-0 bg-gradient-to-r from-obsidian via-obsidian/85 to-burgundy/40"></div>
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-obsidian/60"></div>
+            </div>
+
+            <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28">
+              <div class="max-w-3xl">
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-sm bg-burgundy/60 border border-champagne/40 mb-6">
+                  <span class="w-2 h-2 rounded-full bg-champagne"></span>
+                  <span class="text-xs font-manrope font-semibold uppercase tracking-[0.22em] text-champagne">${t('home.heroBadge')}</span>
+                </div>
+                
+                <h1 class="font-serif text-4xl sm:text-5xl lg:text-7xl font-bold text-ivory leading-[1.12] tracking-tight mb-6">
+                  ${t('home.heroTitle')}
+                </h1>
+                
+                <p class="text-base sm:text-lg lg:text-xl text-ivory/85 font-sans leading-relaxed mb-10 max-w-2xl">
+                  ${t('home.heroSubtitle')}
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                  <button onclick="navigateTo('servicios')" class="inline-flex items-center justify-center gap-2.5 bg-desire hover:bg-desireLight text-ivory font-manrope font-semibold text-xs sm:text-sm uppercase tracking-[0.16em] px-8 py-4 rounded-sm border border-champagne/40 shadow-xl transition-all">
+                    <span>${t('home.heroBtnPrimary')}</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4 text-champagne"></i>
+                  </button>
+                  <button onclick="navigateTo('quienes-somos')" class="inline-flex items-center justify-center gap-2.5 bg-obsidian/70 hover:bg-charcoal text-ivory font-manrope font-semibold text-xs sm:text-sm uppercase tracking-[0.16em] px-8 py-4 rounded-sm border border-champagne/40 hover:border-champagne transition-all">
+                    <span>${t('home.heroBtnSecondary')}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- FOUR CORE PILLARS BAR -->
+          <section class="bg-burgundy border-y border-champagne/30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 text-center">
+                <div class="p-4 border-b sm:border-b-0 sm:border-r border-champagne/20">
+                  <div class="font-serif text-3xl sm:text-4xl font-bold text-champagne">${t('home.pillar1Value')}</div>
+                  <div class="text-xs font-manrope uppercase tracking-[0.16em] text-ivory/90 mt-2">${t('home.pillar1Label')}</div>
+                </div>
+                <div class="p-4 border-b lg:border-b-0 lg:border-r border-champagne/20">
+                  <div class="font-serif text-3xl sm:text-4xl font-bold text-champagne">${t('home.pillar2Value')}</div>
+                  <div class="text-xs font-manrope uppercase tracking-[0.16em] text-ivory/90 mt-2">${t('home.pillar2Label')}</div>
+                </div>
+                <div class="p-4 border-b sm:border-b-0 sm:border-r border-champagne/20">
+                  <div class="font-serif text-3xl sm:text-4xl font-bold text-champagne">${t('home.pillar3Value')}</div>
+                  <div class="text-xs font-manrope uppercase tracking-[0.16em] text-ivory/90 mt-2">${t('home.pillar3Label')}</div>
+                </div>
+                <div class="p-4">
+                  <div class="font-serif text-3xl sm:text-4xl font-bold text-champagne">${t('home.pillar4Value')}</div>
+                  <div class="text-xs font-manrope uppercase tracking-[0.16em] text-ivory/90 mt-2">${t('home.pillar4Label')}</div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- PHILOSOPHY / INTRO SECTION -->
+          <section class="bg-ivory text-obsidian py-20 lg:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+                <div class="lg:col-span-6 relative">
+                  <div class="relative rounded-sm overflow-hidden shadow-2xl border border-burgundy/20 aspect-[16/10] bg-obsidian z-10">
+                    ${renderImg('philosophy', 'Entrenamiento Iron Gloves', 'w-full h-full object-cover object-[center_45%] scale-125')}
+                  </div>
+                  <div class="hidden sm:block absolute -bottom-5 -right-5 w-44 h-44 border-2 border-champagne rounded-sm z-0"></div>
+                </div>
+
+                <div class="lg:col-span-6 space-y-6">
+                  <span class="text-xs font-manrope font-bold uppercase tracking-[0.24em] text-desire">${t('home.introTag')}</span>
+                  <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-obsidian leading-tight">
+                    ${t('home.introTitle')}
+                  </h2>
+                  <div class="w-16 h-0.5 bg-champagne"></div>
+                  <p class="text-base sm:text-lg text-charcoal/90 leading-relaxed">
+                    ${t('home.introP1')}
+                  </p>
+                  <p class="text-base text-muted leading-relaxed">
+                    ${t('home.introP2')}
+                  </p>
+                  <div class="pt-4">
+                    <button onclick="navigateTo('quienes-somos')" class="inline-flex items-center gap-2 text-desire hover:text-burgundy font-manrope font-bold text-xs uppercase tracking-[0.18em] border-b-2 border-champagne pb-1.5 transition-colors">
+                      <span>${t('home.introLink')}</span>
+                      <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- SERVICES OVERVIEW CARDS -->
+          <section class="bg-charcoal py-20 lg:py-28 border-t border-champagne/20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-manrope font-semibold uppercase tracking-[0.24em] text-champagne">${t('home.previewTag')}</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-ivory mt-3 mb-4">${t('home.previewTitle')}</h2>
+                <p class="text-sm sm:text-base text-lightMuted">${t('home.previewSub')}</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="card-exquisite bg-obsidian border border-champagne/20 rounded-sm overflow-hidden flex flex-col justify-between">
+                  <div>
+                    <div class="h-56 overflow-hidden relative bg-charcoal">
+                      ${renderImg('serviceGroup', t('services.group.title'), 'w-full h-full object-cover transition-transform duration-500 hover:scale-105')}
+                      <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent"></div>
+                      <span class="absolute bottom-3 left-4 bg-burgundy/90 text-champagne text-[10px] font-manrope font-semibold uppercase tracking-widest px-2.5 py-1 rounded-sm border border-champagne/30">
+                        ${t('services.group.badge')}
+                      </span>
+                    </div>
+                    <div class="p-6">
+                      <h3 class="font-serif text-2xl font-bold text-ivory mb-3">${t('services.group.title')}</h3>
+                      <p class="text-sm text-lightMuted leading-relaxed">${t('services.group.shortDesc')}</p>
+                    </div>
+                  </div>
+                  <div class="px-6 pb-6 pt-2">
+                    <button onclick="navigateTo('servicios', 'grupos')" class="inline-flex items-center gap-2 text-champagne hover:text-champagneLight text-xs font-manrope font-semibold uppercase tracking-[0.16em]">
+                      <span>${t('home.viewMore')}</span>
+                      <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="card-exquisite bg-obsidian border border-champagne/20 rounded-sm overflow-hidden flex flex-col justify-between">
+                  <div>
+                    <div class="h-56 overflow-hidden relative bg-charcoal">
+                      ${renderImg('serviceComp', t('services.comp.title'), 'w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105')}
+                      <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent"></div>
+                      <span class="absolute bottom-3 left-4 bg-desire/90 text-ivory text-[10px] font-manrope font-semibold uppercase tracking-widest px-2.5 py-1 rounded-sm border border-champagne/30">
+                        ${t('services.comp.badge')}
+                      </span>
+                    </div>
+                    <div class="p-6">
+                      <h3 class="font-serif text-2xl font-bold text-ivory mb-3">${t('services.comp.title')}</h3>
+                      <p class="text-sm text-lightMuted leading-relaxed">${t('services.comp.shortDesc')}</p>
+                    </div>
+                  </div>
+                  <div class="px-6 pb-6 pt-2">
+                    <button onclick="navigateTo('servicios', 'competicion')" class="inline-flex items-center gap-2 text-champagne hover:text-champagneLight text-xs font-manrope font-semibold uppercase tracking-[0.16em]">
+                      <span>${t('home.viewMore')}</span>
+                      <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="card-exquisite bg-obsidian border border-champagne/20 rounded-sm overflow-hidden flex flex-col justify-between">
+                  <div>
+                    <div class="h-56 overflow-hidden relative bg-charcoal">
+                      ${renderImg('serviceFun', t('services.fun.title'), 'w-full h-full object-cover transition-transform duration-500 hover:scale-105')}
+                      <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent"></div>
+                      <span class="absolute bottom-3 left-4 bg-burgundy/90 text-champagne text-[10px] font-manrope font-semibold uppercase tracking-widest px-2.5 py-1 rounded-sm border border-champagne/30">
+                        ${t('services.fun.badge')}
+                      </span>
+                    </div>
+                    <div class="p-6">
+                      <h3 class="font-serif text-2xl font-bold text-ivory mb-3">${t('services.fun.title')}</h3>
+                      <p class="text-sm text-lightMuted leading-relaxed">${t('services.fun.shortDesc')}</p>
+                    </div>
+                  </div>
+                  <div class="px-6 pb-6 pt-2">
+                    <button onclick="navigateTo('servicios', 'funcional')" class="inline-flex items-center gap-2 text-champagne hover:text-champagneLight text-xs font-manrope font-semibold uppercase tracking-[0.16em]">
+                      <span>${t('home.viewMore')}</span>
+                      <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- FINAL CTA BANNER -->
+          <section class="bg-gradient-to-r from-burgundy via-desire to-burgundy py-16 border-t border-champagne/30">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory mb-4">${t('home.ctaTitle')}</h2>
+              <p class="text-ivory/90 text-base sm:text-lg max-w-2xl mx-auto mb-8">${t('home.ctaDesc')}</p>
+              <button onclick="navigateTo('contacto')" class="inline-flex items-center gap-2.5 bg-obsidian hover:bg-charcoal text-champagne font-manrope font-bold text-xs sm:text-sm uppercase tracking-[0.18em] px-8 py-4 rounded-sm border border-champagne shadow-xl transition-all">
+                <span>${t('home.ctaBtn')}</span>
+                <i data-lucide="calendar" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function getAboutHTML() {
+      return `
+        <div class="page-view">
+          <section class="bg-burgundy/40 border-b border-champagne/20 py-16 lg:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+              <span class="text-xs font-manrope font-semibold uppercase tracking-[0.25em] text-champagne">${t('about.tag')}</span>
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-ivory mt-3 mb-6">${t('about.title')}</h1>
+              <p class="text-base sm:text-lg text-lightMuted leading-relaxed">${t('about.subtitle')}</p>
+            </div>
+          </section>
+
+          <section class="bg-ivory text-obsidian py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-6 space-y-6">
+                  <h2 class="font-serif text-3xl sm:text-4xl font-bold text-obsidian">${t('about.storyTitle')}</h2>
+                  <div class="w-16 h-0.5 bg-desire"></div>
+                  <p class="text-base sm:text-lg text-charcoal/90 leading-relaxed">${t('about.storyP1')}</p>
+                  <p class="text-base text-muted leading-relaxed">${t('about.storyP2')}</p>
+                </div>
+                <div class="lg:col-span-6">
+                  <div class="rounded-sm overflow-hidden shadow-2xl border border-burgundy/20 aspect-[4/3] bg-obsidian">
+                    ${renderImg('aboutMain', 'Iron Gloves Proyecto', 'w-full h-full object-cover')}
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mt-20">
+                <div class="bg-ivoryAlt p-8 rounded-sm border border-burgundy/15">
+                  <div class="w-12 h-12 rounded-sm bg-burgundy text-champagne flex items-center justify-center mb-5">
+                    <i data-lucide="award" class="w-6 h-6"></i>
+                  </div>
+                  <h3 class="font-serif text-2xl font-bold text-obsidian mb-3">${t('about.val1Title')}</h3>
+                  <p class="text-sm text-charcoal/85 leading-relaxed">${t('about.val1Desc')}</p>
+                </div>
+
+                <div class="bg-ivoryAlt p-8 rounded-sm border border-burgundy/15">
+                  <div class="w-12 h-12 rounded-sm bg-desire text-ivory flex items-center justify-center mb-5">
+                    <i data-lucide="shield-check" class="w-6 h-6"></i>
+                  </div>
+                  <h3 class="font-serif text-2xl font-bold text-obsidian mb-3">${t('about.val2Title')}</h3>
+                  <p class="text-sm text-charcoal/85 leading-relaxed">${t('about.val2Desc')}</p>
+                </div>
+
+                <div class="bg-ivoryAlt p-8 rounded-sm border border-burgundy/15">
+                  <div class="w-12 h-12 rounded-sm bg-obsidian text-champagne flex items-center justify-center mb-5">
+                    <i data-lucide="flame" class="w-6 h-6"></i>
+                  </div>
+                  <h3 class="font-serif text-2xl font-bold text-obsidian mb-3">${t('about.val3Title')}</h3>
+                  <p class="text-sm text-charcoal/85 leading-relaxed">${t('about.val3Desc')}</p>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="bg-obsidian py-20 lg:py-28 border-t border-champagne/20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="text-center max-w-2xl mx-auto mb-16">
+                <span class="text-xs font-manrope font-semibold uppercase tracking-[0.24em] text-champagne">${t('about.teamTag')}</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory mt-3 mb-4">${t('about.teamTitle')}</h2>
+                <p class="text-sm sm:text-base text-lightMuted">${t('about.teamSub')}</p>
+              </div>
+
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <div class="card-exquisite bg-charcoal border border-champagne/20 rounded-sm overflow-hidden flex flex-col">
+                  <div class="h-96 overflow-hidden relative bg-obsidian">
+                    ${renderImg('coach1', t('about.coach1Name'), 'w-full h-full object-cover object-[center_20%]')}
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent"></div>
+                  </div>
+                  <div class="p-8 flex-grow">
+                    <span class="text-xs font-manrope font-semibold uppercase tracking-widest text-champagne">${t('about.coach1Role')}</span>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ivory mt-1.5 mb-4">${t('about.coach1Name')}</h3>
+                    <p class="text-sm sm:text-base text-lightMuted leading-relaxed">${t('about.coach1Bio')}</p>
+                  </div>
+                </div>
+
+                <div class="card-exquisite bg-charcoal border border-champagne/20 rounded-sm overflow-hidden flex flex-col">
+                  <div class="h-96 overflow-hidden relative bg-obsidian">
+                    ${renderImg('coach2', t('about.coach2Name'), 'w-full h-full object-cover object-[center_20%]')}
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal via-transparent to-transparent"></div>
+                  </div>
+                  <div class="p-8 flex-grow">
+                    <span class="text-xs font-manrope font-semibold uppercase tracking-widest text-champagne">${t('about.coach2Role')}</span>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-ivory mt-1.5 mb-4">${t('about.coach2Name')}</h3>
+                    <p class="text-sm sm:text-base text-lightMuted leading-relaxed">${t('about.coach2Bio')}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function getServicesHTML() {
+      return `
+        <div class="page-view">
+          <section class="bg-burgundy/40 border-b border-champagne/20 py-16 lg:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+              <span class="text-xs font-manrope font-semibold uppercase tracking-[0.25em] text-champagne">${t('services.tag')}</span>
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-ivory mt-3 mb-6">${t('services.title')}</h1>
+              <p class="text-base sm:text-lg text-lightMuted leading-relaxed">${t('services.subtitle')}</p>
+            </div>
+          </section>
+
+          <section class="bg-obsidian py-20 space-y-24">
+            
+            <!-- Service 1 -->
+            <div id="sec-grupos" class="scroll-mt-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="bg-charcoal border border-champagne/25 rounded-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-2xl">
+                <div class="lg:col-span-5 h-72 lg:h-auto relative bg-obsidian">
+                  ${renderImg('serviceGroup', t('services.group.title'), 'w-full h-full object-cover')}
+                  <div class="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-charcoal/80 via-transparent to-transparent"></div>
+                </div>
+                <div class="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center">
+                  <span class="inline-block w-fit text-xs font-manrope font-semibold uppercase tracking-[0.2em] text-champagne bg-burgundy/50 border border-champagne/30 px-3 py-1 rounded-sm mb-4">
+                    ${t('services.group.badge')}
+                  </span>
+                  <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory mb-4">${t('services.group.title')}</h2>
+                  <p class="text-base text-lightMuted leading-relaxed mb-6">${t('services.group.shortDesc')}</p>
+                  
+                  <ul class="space-y-3 mb-8">
+                    <li class="flex items-start gap-3 text-sm text-ivory/90">
+                      <i data-lucide="check-circle-2" class="w-5 h-5 text-champagne shrink-0 mt-0.5"></i>
+                      <span>${t('services.group.f1')}</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-sm text-ivory/90">
+                      <i data-lucide="check-circle-2" class="w-5 h-5 text-champagne shrink-0 mt-0.5"></i>
+                      <span>${t('services.group.f2')}</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-sm text-ivory/90">
+                      <i data-lucide="check-circle-2" class="w-5 h-5 text-champagne shrink-0 mt-0.5"></i>
+                      <span>${t('services.group.f3')}</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-sm text-ivory/90">
+                      <i data-lucide="check-circle-2" class="w-5 h-5 text-champagne shrink-0 mt-0.5"></i>
+                      <span>${t('services.group.f4')}</span>
+                    </li>
+                  </ul>
+
+                  <div>
+                    <button onclick="navigateTo('contacto', null, 'grupos')" class="inline-flex items-center gap-2.5 bg-desire hover:bg-desireLight text-ivory font-manrope font-semibold text-xs uppercase tracking-[0.16em] px-7 py-3.5 rounded-sm border border-champagne/40 transition-all">
+                      <span>${t('services.group.btn')}</span>
+                      <i data-lucide="arrow-right" class="w-4 h-4 text-champagne"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div id="sec-competicion" class="scroll-mt-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="bg-charcoal border border-champagne/25 rounded-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-2xl">
+                <div class="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center order-2 lg:order-1">
+                  <span class="inline-block w-fit text-xs font-manrope font-semibold uppercase tracking-[0.2em] text-ivory bg-desire/80 border border-champagne/30 px-3 py-1 rounded-sm mb-4">
+                    ${t('services.comp.badge')}
+                  </span>
+                  <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory mb-4">${t('services.comp.title')}</h2>
+                  <p class="text-base text-lightMuted leading-relaxed mb-6">${t('services.comp.shortDesc')}</p>
+                  
+                  <ul class="space-y-3 mb-8">
+                    <li class="flex items-start gap-3 text-sm text-ivory/90">
+                      <i data-lucide="check-circle-2" class="w-5 h-5 text-champagne shrink-0 mt-0.5"></i>
+                      <span>${t('services.comp.f1')}</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-sm text-ivory/90">
+                      <i data-lucide="check-circle-2" class="w-5 h-5 text-champagne shrink-0 mt-0.5"></i>
+                      <span>${t('services.comp.f2')}</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-sm text-ivory/90">
+                      <i data-lucide="check-circle-2" class="w-5 h-5 text-champagne shrink-0 mt-0.5"></i>
+                      <span>${t('services.comp.f3')}</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-sm text-ivory/90">
+                      <i data-lucide="check-circle-2" class="w-5 h-5 text-champagne shrink-0 mt-0.5"></i>
+                      <span>${t('services.comp.f4')}</span>
+                    </li>
+                  </ul>
+
+                  <div>
+                    <button onclick="navigateTo('contacto', null, 'competicion')" class="inline-flex items-center gap-2.5 bg-desire hover:bg-desireLight text-ivory font-manrope font-semibold text-xs uppercase tracking-[0.16em] px-7 py-3.5 rounded-sm border border-champagne/40 transition-all">
+                      <span>${t('services.comp.btn')}</span>
+                      <i data-lucide="arrow-right" class="w-4 h-4 text-champagne"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="lg:col-span-5 h-80 lg:h-auto relative order-1 lg:order-2 bg-obsidian">
+                  ${renderImg('serviceComp', t('services.comp.title'), 'w-full h-full object-cover object-top')}
+                  <div class="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-l from-charcoal/80 via-transparent to-transparent"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div id="sec-funcional" class="scroll-mt-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="bg-charcoal border border-champagne/25 rounded-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12 shadow-2xl">
+                <div class="lg:col-span-5 h-72 lg:h-auto relative bg-obsidian">
+                  ${renderImg('serviceFun', t('services.fun.title'), 'w-full h-full object-cover')}
+                  <div class="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-charcoal/80 via-transparent to-transparent"></div>
+                </div>
+                <div class="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center">
+                  <span class="inline-block w-fit text-xs font-manrope font-semibold uppercase tracking-[0.2em] text-champagne bg-burgundy/50 border border-champagne/30 px-3 py-1 rounded-sm mb-4">
+                    ${t('services.fun.badge')}
+                  </span>
+                  <h2 class="font-serif text-3xl sm:text-4xl font-bold text-ivory mb-4">${t('services.fun.title')}</h2>
+                  <p class="text-base text-lightMuted leading-relaxed mb-6">${t('services.fun.shortDesc')}</p>
+                  
+                  <ul class="space-y-3 mb-8">
+                    <li class="flex items-start gap-3 text-sm text-ivory/90">
+                      <i data-lucide="check-circle-2" class="w-5 h-5 text-champagne shrink-0 mt-0.5"></i>
+                      <span>${t('services.fun.f1')}</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-sm text-ivory/90">
+                      <i data-lucide="check-circle-2" class="w-5 h-5 text-champagne shrink-0 mt-0.5"></i>
+                      <span>${t('services.fun.f2')}</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-sm text-ivory/90">
+                      <i data-lucide="check-circle-2" class="w-5 h-5 text-champagne shrink-0 mt-0.5"></i>
+                      <span>${t('services.fun.f3')}</span>
+                    </li>
+                    <li class="flex items-start gap-3 text-sm text-ivory/90">
+                      <i data-lucide="check-circle-2" class="w-5 h-5 text-champagne shrink-0 mt-0.5"></i>
+                      <span>${t('services.fun.f4')}</span>
+                    </li>
+                  </ul>
+
+                  <div>
+                    <button onclick="navigateTo('contacto', null, 'funcional')" class="inline-flex items-center gap-2.5 bg-desire hover:bg-desireLight text-ivory font-manrope font-semibold text-xs uppercase tracking-[0.16em] px-7 py-3.5 rounded-sm border border-champagne/40 transition-all">
+                      <span>${t('services.fun.btn')}</span>
+                      <i data-lucide="arrow-right" class="w-4 h-4 text-champagne"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </section>
+
+          <section class="bg-ivory text-obsidian py-16 border-t border-champagne/30">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+              <h2 class="font-serif text-3xl sm:text-4xl font-bold text-obsidian mb-4">${t('services.bannerTitle')}</h2>
+              <p class="text-muted text-base sm:text-lg mb-8">${t('services.bannerDesc')}</p>
+              <button onclick="navigateTo('contacto')" class="inline-flex items-center gap-2 bg-burgundy hover:bg-desire text-ivory font-manrope font-semibold text-xs uppercase tracking-[0.18em] px-8 py-4 rounded-sm transition-colors">
+                <span>${t('services.bannerBtn')}</span>
+                <i data-lucide="message-square" class="w-4 h-4 text-champagne"></i>
+              </button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function getContactHTML() {
+      const selGrupos = preselectedService === 'grupos' ? 'selected' : '';
+      const selComp = preselectedService === 'competicion' ? 'selected' : '';
+      const selFun = preselectedService === 'funcional' ? 'selected' : '';
+      const selPrueba = (!preselectedService || preselectedService === 'prueba') ? 'selected' : '';
+
+      return `
+        <div class="page-view">
+          <section class="bg-burgundy/40 border-b border-champagne/20 py-16 lg:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center max-w-3xl">
+              <span class="text-xs font-manrope font-semibold uppercase tracking-[0.25em] text-champagne">${t('contact.tag')}</span>
+              <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-ivory mt-3 mb-6">${t('contact.title')}</h1>
+              <p class="text-base sm:text-lg text-lightMuted leading-relaxed">${t('contact.subtitle')}</p>
+            </div>
+          </section>
+
+          <section class="bg-ivory text-obsidian py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <div class="lg:col-span-5 space-y-8">
+                  <div>
+                    <h2 class="font-serif text-3xl font-bold text-obsidian mb-3">${t('contact.infoTitle')}</h2>
+                    <div class="w-14 h-0.5 bg-desire"></div>
+                  </div>
+
+                  <div class="space-y-6">
+                    <div class="flex items-start gap-4">
+                      <div class="w-11 h-11 rounded-sm bg-burgundy text-champagne flex items-center justify-center shrink-0">
+                        <i data-lucide="map-pin" class="w-5 h-5"></i>
+                      </div>
+                      <div>
+                        <h3 class="font-manrope font-bold text-xs uppercase tracking-wider text-muted">${t('contact.addressLabel')}</h3>
+                        <p class="text-base font-medium text-obsidian mt-1">${t('contact.addressValue')}</p>
+                      </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                      <div class="w-11 h-11 rounded-sm bg-burgundy text-champagne flex items-center justify-center shrink-0">
+                        <i data-lucide="phone" class="w-5 h-5"></i>
+                      </div>
+                      <div>
+                        <h3 class="font-manrope font-bold text-xs uppercase tracking-wider text-muted">${t('contact.phoneLabel')}</h3>
+                        <p class="text-base font-medium text-obsidian mt-1">
+                          <a href="tel:+34642837660" class="hover:text-desire transition-colors">642 83 76 60</a>
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                      <div class="w-11 h-11 rounded-sm bg-burgundy text-champagne flex items-center justify-center shrink-0">
+                        <i data-lucide="mail" class="w-5 h-5"></i>
+                      </div>
+                      <div>
+                        <h3 class="font-manrope font-bold text-xs uppercase tracking-wider text-muted">${t('contact.emailLabel')}</h3>
+                        <p class="text-base font-medium text-obsidian mt-1">
+                          <a href="mailto:ironglovesgym@gmail.com" class="hover:text-desire transition-colors">ironglovesgym@gmail.com</a>
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="flex items-start gap-4">
+                      <div class="w-11 h-11 rounded-sm bg-burgundy text-champagne flex items-center justify-center shrink-0">
+                        <i data-lucide="clock" class="w-5 h-5"></i>
+                      </div>
+                      <div>
+                        <h3 class="font-manrope font-bold text-xs uppercase tracking-wider text-muted">${t('contact.hoursLabel')}</h3>
+                        <p class="text-sm text-obsidian mt-1">${t('contact.hoursLine1')}</p>
+                        <p class="text-sm text-obsidian">${t('contact.hoursLine2')}</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                  <div class="bg-obsidian text-ivory p-8 sm:p-10 rounded-sm border border-champagne/30 shadow-2xl">
+                    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ivory mb-6">${t('contact.formTitle')}</h2>
+                    
+                    <form id="contact-form" onsubmit="handleContactSubmit(event)" class="space-y-5">
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                          <label class="block text-xs font-manrope uppercase tracking-wider text-champagne mb-2">${t('contact.nameLabel')} *</label>
+                          <input type="text" required placeholder="${t('contact.namePlaceholder')}" class="w-full bg-charcoal border border-champagne/25 focus:border-champagne rounded-sm px-4 py-3 text-sm text-ivory placeholder-lightMuted/50 focus:outline-none transition-colors" />
+                        </div>
+                        <div>
+                          <label class="block text-xs font-manrope uppercase tracking-wider text-champagne mb-2">${t('contact.emailInputLabel')} *</label>
+                          <input type="email" required placeholder="${t('contact.emailPlaceholder')}" class="w-full bg-charcoal border border-champagne/25 focus:border-champagne rounded-sm px-4 py-3 text-sm text-ivory placeholder-lightMuted/50 focus:outline-none transition-colors" />
+                        </div>
+                      </div>
+
+                      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                          <label class="block text-xs font-manrope uppercase tracking-wider text-champagne mb-2">${t('contact.phoneInputLabel')}</label>
+                          <input type="tel" placeholder="${t('contact.phonePlaceholder')}" class="w-full bg-charcoal border border-champagne/25 focus:border-champagne rounded-sm px-4 py-3 text-sm text-ivory placeholder-lightMuted/50 focus:outline-none transition-colors" />
+                        </div>
+                        <div>
+                          <label class="block text-xs font-manrope uppercase tracking-wider text-champagne mb-2">${t('contact.serviceLabel')}</label>
+                          <select class="w-full bg-charcoal border border-champagne/25 focus:border-champagne rounded-sm px-4 py-3 text-sm text-ivory focus:outline-none transition-colors">
+                            <option value="grupos" ${selGrupos}>${t('contact.opt1')}</option>
+                            <option value="competicion" ${selComp}>${t('contact.opt2')}</option>
+                            <option value="funcional" ${selFun}>${t('contact.opt3')}</option>
+                            <option value="prueba" ${selPrueba}>${t('contact.opt4')}</option>
+                          </select>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label class="block text-xs font-manrope uppercase tracking-wider text-champagne mb-2">${t('contact.messageLabel')} *</label>
+                        <textarea rows="4" required placeholder="${t('contact.messagePlaceholder')}" class="w-full bg-charcoal border border-champagne/25 focus:border-champagne rounded-sm px-4 py-3 text-sm text-ivory placeholder-lightMuted/50 focus:outline-none transition-colors"></textarea>
+                      </div>
+
+                      <button type="submit" class="w-full bg-desire hover:bg-desireLight text-ivory font-manrope font-bold text-xs sm:text-sm uppercase tracking-[0.18em] py-4 rounded-sm border border-champagne/40 shadow-lg transition-all flex items-center justify-center gap-2">
+                        <span>${t('contact.submitBtn')}</span>
+                        <i data-lucide="send" class="w-4 h-4 text-champagne"></i>
+                      </button>
+                    </form>
+
+                    <div id="contact-success" class="hidden text-center py-10 space-y-4">
+                      <div class="w-16 h-16 rounded-full bg-burgundy/60 border border-champagne text-champagne flex items-center justify-center mx-auto">
+                        <i data-lucide="check" class="w-8 h-8"></i>
+                      </div>
+                      <h3 class="font-serif text-2xl font-bold text-ivory">${t('contact.successTitle')}</h3>
+                      <p class="text-sm text-lightMuted max-w-md mx-auto">${t('contact.successText')}</p>
+                      <div class="pt-4">
+                        <button onclick="resetContactForm()" class="text-xs font-manrope uppercase tracking-widest text-champagne hover:underline">
+                          ${t('contact.resetBtn')}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function handleContactSubmit(e) {
+      e.preventDefault();
+      document.getElementById('contact-form').classList.add('hidden');
+      document.getElementById('contact-success').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function resetContactForm() {
+      const form = document.getElementById('contact-form');
+      form.reset();
+      form.classList.remove('hidden');
+      document.getElementById('contact-success').classList.add('hidden');
+    }
+
+    function renderPage() {
+      const container = document.getElementById('app-content');
+      if (currentPage === 'inicio') {
+        container.innerHTML = getHomeHTML();
+      } else if (currentPage === 'quienes-somos') {
+        container.innerHTML = getAboutHTML();
+      } else if (currentPage === 'servicios') {
+        container.innerHTML = getServicesHTML();
+      } else if (currentPage === 'contacto') {
+        container.innerHTML = getContactHTML();
+      }
+      lucide.createIcons();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (hash.startsWith('quienes-somos')) {
+        currentPage = 'quienes-somos';
+      } else if (hash.startsWith('servicios')) {
+        currentPage = 'servicios';
+        if (hash.includes('grupos')) targetSection = 'grupos';
+        if (hash.includes('competicion')) targetSection = 'competicion';
+        if (hash.includes('funcional')) targetSection = 'funcional';
+      } else if (hash.startsWith('contacto')) {
+        currentPage = 'contacto';
+      } else {
+        currentPage = 'inicio';
+      }
+
+      setLanguage('es');
+      updateActiveNav();
+    });
+  </script>
+</body>
+</html>
